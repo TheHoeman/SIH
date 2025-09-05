@@ -65,6 +65,82 @@ export default function Home({ onLanguageToggle, userId }: HomeProps) {
     console.log('Market prices feature coming soon');
   };
 
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'home':
+        return (
+          <>
+            <VoiceAssistant userId={userId} />
+            <QuickActions
+              onScanCrop={handleScanCrop}
+              onSoilHealth={handleSoilHealth}
+              onWeather={handleWeather}
+              onMarket={handleMarket}
+            />
+            <WeatherWidget location={userLocation} />
+            <RecentAdvisories userId={userId} />
+            <SoilHealthCard userId={userId} />
+          </>
+        );
+      case 'voice':
+        return (
+          <div className="p-4">
+            <VoiceAssistant userId={userId} />
+            <div className="mt-6">
+              <h3 className="text-lg font-semibold mb-4">{t('voice_queries_history') || 'Voice Query History'}</h3>
+              <div className="text-center text-muted-foreground">
+                <p>Previous voice queries will appear here</p>
+              </div>
+            </div>
+          </div>
+        );
+      case 'history':
+        return (
+          <div className="p-4">
+            <h3 className="text-lg font-semibold mb-4">{t('history') || 'History'}</h3>
+            <RecentAdvisories userId={userId} limit={20} />
+            <div className="mt-6">
+              <SoilHealthCard userId={userId} />
+            </div>
+          </div>
+        );
+      case 'settings':
+        return (
+          <div className="p-4">
+            <h3 className="text-lg font-semibold mb-4">{t('settings') || 'Settings'}</h3>
+            <div className="space-y-4">
+              <div className="p-4 bg-card rounded-lg border">
+                <h4 className="font-medium mb-2">Language</h4>
+                <Button onClick={onLanguageToggle} variant="outline" size="sm">
+                  <Globe className="w-4 h-4 mr-2" />
+                  Change Language
+                </Button>
+              </div>
+              <div className="p-4 bg-card rounded-lg border">
+                <h4 className="font-medium mb-2">Profile</h4>
+                <p className="text-sm text-muted-foreground">Manage your profile information</p>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return (
+          <>
+            <VoiceAssistant userId={userId} />
+            <QuickActions
+              onScanCrop={handleScanCrop}
+              onSoilHealth={handleSoilHealth}
+              onWeather={handleWeather}
+              onMarket={handleMarket}
+            />
+            <WeatherWidget location={userLocation} />
+            <RecentAdvisories userId={userId} />
+            <SoilHealthCard userId={userId} />
+          </>
+        );
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
@@ -101,20 +177,7 @@ export default function Home({ onLanguageToggle, userId }: HomeProps) {
 
       {/* Main Content */}
       <main className="pb-20">
-        <VoiceAssistant userId={userId} />
-        
-        <QuickActions
-          onScanCrop={handleScanCrop}
-          onSoilHealth={handleSoilHealth}
-          onWeather={handleWeather}
-          onMarket={handleMarket}
-        />
-        
-        <WeatherWidget location={userLocation} />
-        
-        <RecentAdvisories userId={userId} />
-        
-        <SoilHealthCard userId={userId} />
+        {renderTabContent()}
       </main>
 
       {/* Camera Modal */}

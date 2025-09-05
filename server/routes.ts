@@ -103,7 +103,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const advice = await generateFarmingAdvice(query, {
         location: context?.location || user?.location,
         cropType: context?.cropType,
-        soilData: soilData,
+        soilData: soilData || undefined,
         weatherData: weatherData.current,
       }, language);
 
@@ -204,7 +204,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { userId } = req.params;
       const limit = parseInt(req.query.limit as string) || 10;
       
-      const advisories = await storage.getAdvisoriesByUser(userId, limit);
+      let advisories = await storage.getAdvisoriesByUser(userId, limit);
+      
+      // Create some demo advisories if none exist
+      if (advisories.length === 0) {
+        const demoAdvisories = [
+          {
+            userId,
+            type: 'weather',
+            title: 'Weather Alert',
+            content: 'Light rainfall expected in the next 2 days. Good time for sowing if soil moisture is adequate.',
+            language: 'en',
+            confidence: 85,
+          },
+          {
+            userId,
+            type: 'fertilizer',
+            title: 'Fertilizer Recommendation',
+            content: 'Based on soil analysis, apply NPK fertilizer at 120:60:40 kg/ha for optimal crop growth.',
+            language: 'en',
+            confidence: 90,
+          },
+          {
+            userId,
+            type: 'irrigation',
+            title: 'Irrigation Schedule',
+            content: 'Reduce watering frequency by 20% this week due to increased humidity levels.',
+            language: 'en',
+            confidence: 80,
+          }
+        ];
+        
+        for (const advisory of demoAdvisories) {
+          await storage.createAdvisory(advisory);
+        }
+        
+        advisories = await storage.getAdvisoriesByUser(userId, limit);
+      }
+      
       res.json(advisories);
     } catch (error) {
       console.error('Error fetching advisories:', error);
@@ -256,14 +293,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Weather data with location parameter
+  app.get('/api/weather/:location/:language', async (req, res) => {
+    try {
+      const { location, language } = req.params;
+      
+      const weatherData = await getWeatherData(location, language);
+      res.json(weatherData);
+    } catch (error) {
+      console.error('Error fetching weather:', error);
+      res.status(500).json({ message: 'Failed to fetch weather data' });
+    }
+  });
+
   // Soil health data
   app.get('/api/soil-health/:userId', async (req, res) => {
     try {
       const { userId } = req.params;
-      const soilData = await storage.getSoilHealthData(userId);
+      let soilData = await storage.getSoilHealthData(userId);
       
+      // Create demo soil health data if none exists
       if (!soilData) {
-        return res.status(404).json({ message: 'No soil health data found' });
+        const demoSoilData = {
+          userId,
+          phLevel: '6.8',
+          organicCarbon: '1.2%',
+          nitrogen: 'Medium',
+          phosphorus: 'High',
+          potassium: 'Low',
+          recommendations: 'Consider adding potassium-rich fertilizers. Your soil pH is optimal for most crops. Organic matter is good but can be improved with compost.'
+        };
+        
+        soilData = await storage.upsertSoilHealthData(demoSoilData);
       }
       
       res.json(soilData);

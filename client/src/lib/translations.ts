@@ -42,6 +42,7 @@ export const translations = {
     'mic_not_supported': 'Microphone not supported in this browser',
     'camera_not_supported': 'Camera not supported in this browser',
     'location_permission': 'Location permission needed for weather',
+    'voice_queries_history': 'Voice Query History',
   },
   'hi': {
     'tagline': 'आपका खेती साथी',
@@ -86,6 +87,7 @@ export const translations = {
     'mic_not_supported': 'इस ब्राउज़र में माइक्रोफ़ोन समर्थित नहीं है',
     'camera_not_supported': 'इस ब्राउज़र में कैमरा समर्थित नहीं है',
     'location_permission': 'मौसम के लिए स्थान अनुमति आवश्यक',
+    'voice_queries_history': 'वॉइस क्वेरी हिस्ट्री',
   },
   'pa': {
     'tagline': 'ਤੁਹਾਡਾ ਖੇਤੀ ਸਾਥੀ',
@@ -130,6 +132,7 @@ export const translations = {
     'mic_not_supported': 'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਮਾਈਕ੍ਰੋਫੋਨ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ',
     'camera_not_supported': 'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਕੈਮਰਾ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ',
     'location_permission': 'ਮੌਸਮ ਲਈ ਸਥਾਨ ਅਨੁਮਤੀ ਲੋੜੀਂਦੀ',
+    'voice_queries_history': 'ਵੌਇਸ ਕਿਊਰੀ ਇਤਿਹਾਸ',
   },
   'gu': {
     'tagline': 'તમારા ખેતીના સાથી',
@@ -174,6 +177,7 @@ export const translations = {
     'mic_not_supported': 'આ બ્રાઉઝરમાં માઇક્રોફોન સપોર્ટેડ નથી',
     'camera_not_supported': 'આ બ્રાઉઝરમાં કેમેરા સપોર્ટેડ નથી',
     'location_permission': 'હવામાન માટે સ્થાન પરવાનગી જરૂરી',
+    'voice_queries_history': 'વૉઇસ ક્વેરી ઇતિહાસ',
   }
 };
 

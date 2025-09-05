@@ -3,39 +3,38 @@
 @tailwind utilities;
 
 :root {
-  /* Sunset Orange Theme */
-  --background: 255 251 245; /* Warm cream background */
-  --foreground: 69 39 21; /* Deep brown text */
-  --card: 255 255 255;
-  --card-foreground: 69 39 21;
-  --popover: 255 255 255;
-  --popover-foreground: 69 39 21;
-  --primary: 255 87 34; /* Deep Orange #FF5722 */
-  --primary-foreground: 255 255 255;
-  --secondary: 255 152 0; /* Orange #FF9800 */
-  --secondary-foreground: 255 255 255;
-  --muted: 254 243 199; /* Light peach */
-  --muted-foreground: 120 83 40;
-  --accent: 255 235 59; /* Bright Yellow #FFEB3B */
-  --accent-foreground: 69 39 21;
-  --destructive: 244 67 54;
-  --destructive-foreground: 255 255 255;
-  --border: 251 207 130; /* Light orange border */
-  --input: 254 243 199;
-  --ring: 255 87 34;
-  --chart-1: 255 87 34;
-  --chart-2: 255 152 0;
-  --chart-3: 255 235 59;
-  --chart-4: 255 183 77;
-  --chart-5: 255 204 128;
-  --sidebar: 255 255 255;
-  --sidebar-foreground: 69 39 21;
-  --sidebar-primary: 255 87 34;
-  --sidebar-primary-foreground: 255 255 255;
-  --sidebar-accent: 254 243 199;
-  --sidebar-accent-foreground: 255 87 34;
-  --sidebar-border: 251 207 130;
-  --sidebar-ring: 255 87 34;
+  --background: hsl(120, 20%, 97%);
+  --foreground: hsl(120, 60%, 10%);
+  --card: hsl(120, 20%, 100%);
+  --card-foreground: hsl(120, 60%, 15%);
+  --popover: hsl(120, 20%, 100%);
+  --popover-foreground: hsl(120, 60%, 15%);
+  --primary: hsl(122, 39%, 33%);
+  --primary-foreground: hsl(120, 20%, 98%);
+  --secondary: hsl(16, 25%, 32%);
+  --secondary-foreground: hsl(120, 20%, 98%);
+  --muted: hsl(120, 10%, 90%);
+  --muted-foreground: hsl(120, 20%, 45%);
+  --accent: hsl(38, 100%, 50%);
+  --accent-foreground: hsl(120, 20%, 98%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(120, 20%, 98%);
+  --border: hsl(120, 10%, 85%);
+  --input: hsl(120, 10%, 95%);
+  --ring: hsl(122, 39%, 33%);
+  --chart-1: hsl(122, 39%, 33%);
+  --chart-2: hsl(159, 100%, 36%);
+  --chart-3: hsl(42, 93%, 56%);
+  --chart-4: hsl(147, 78%, 42%);
+  --chart-5: hsl(341, 75%, 51%);
+  --sidebar: hsl(120, 20%, 100%);
+  --sidebar-foreground: hsl(120, 60%, 15%);
+  --sidebar-primary: hsl(122, 39%, 33%);
+  --sidebar-primary-foreground: hsl(120, 20%, 98%);
+  --sidebar-accent: hsl(120, 10%, 90%);
+  --sidebar-accent-foreground: hsl(122, 39%, 33%);
+  --sidebar-border: hsl(120, 10%, 85%);
+  --sidebar-ring: hsl(122, 39%, 33%);
   --font-sans: Inter, system-ui, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
@@ -53,39 +52,38 @@
 }
 
 .dark {
-  /* Dark Mode Sunset Orange Theme */
-  --background: 24 12 6; /* Deep dark brown */
-  --foreground: 255 235 205; /* Warm cream text */
-  --card: 41 24 14; /* Dark brown card */
-  --card-foreground: 255 235 205;
-  --popover: 41 24 14;
-  --popover-foreground: 255 235 205;
-  --primary: 255 138 101; /* Lighter orange for dark mode */
-  --primary-foreground: 24 12 6;
-  --secondary: 255 183 77; /* Lighter secondary orange */
-  --secondary-foreground: 24 12 6;
-  --muted: 62 39 24; /* Muted brown */
-  --muted-foreground: 180 142 104;
-  --accent: 255 235 59; /* Keep bright yellow in dark mode */
-  --accent-foreground: 24 12 6;
-  --destructive: 255 138 128;
-  --destructive-foreground: 24 12 6;
-  --border: 62 39 24;
-  --input: 62 39 24;
-  --ring: 255 138 101;
-  --chart-1: 255 138 101;
-  --chart-2: 255 183 77;
-  --chart-3: 255 235 59;
-  --chart-4: 255 204 128;
-  --chart-5: 255 224 178;
-  --sidebar: 41 24 14;
-  --sidebar-foreground: 255 235 205;
-  --sidebar-primary: 255 138 101;
-  --sidebar-primary-foreground: 24 12 6;
-  --sidebar-accent: 62 39 24;
-  --sidebar-accent-foreground: 255 138 101;
-  --sidebar-border: 62 39 24;
-  --sidebar-ring: 255 138 101;
+  --background: hsl(120, 20%, 5%);
+  --foreground: hsl(120, 10%, 90%);
+  --card: hsl(120, 15%, 8%);
+  --card-foreground: hsl(120, 10%, 85%);
+  --popover: hsl(120, 15%, 8%);
+  --popover-foreground: hsl(120, 10%, 90%);
+  --primary: hsl(122, 40%, 40%);
+  --primary-foreground: hsl(120, 20%, 98%);
+  --secondary: hsl(16, 30%, 25%);
+  --secondary-foreground: hsl(120, 20%, 98%);
+  --muted: hsl(120, 10%, 15%);
+  --muted-foreground: hsl(120, 10%, 60%);
+  --accent: hsl(38, 90%, 45%);
+  --accent-foreground: hsl(120, 20%, 98%);
+  --destructive: hsl(0, 60%, 35%);
+  --destructive-foreground: hsl(120, 20%, 98%);
+  --border: hsl(120, 10%, 20%);
+  --input: hsl(120, 10%, 12%);
+  --ring: hsl(122, 40%, 40%);
+  --chart-1: hsl(122, 40%, 40%);
+  --chart-2: hsl(159, 90%, 30%);
+  --chart-3: hsl(42, 85%, 50%);
+  --chart-4: hsl(147, 70%, 35%);
+  --chart-5: hsl(341, 70%, 45%);
+  --sidebar: hsl(120, 15%, 8%);
+  --sidebar-foreground: hsl(120, 10%, 85%);
+  --sidebar-primary: hsl(122, 40%, 40%);
+  --sidebar-primary-foreground: hsl(120, 20%, 98%);
+  --sidebar-accent: hsl(120, 10%, 15%);
+  --sidebar-accent-foreground: hsl(122, 40%, 40%);
+  --sidebar-border: hsl(120, 10%, 20%);
+  --sidebar-ring: hsl(122, 40%, 40%);
 }
 
 @layer base {

@@ -149,7 +149,7 @@ export default function Home({ onLanguageToggle, userId }: HomeProps) {
           <div className="flex items-center space-x-3">
             <Leaf className="w-8 h-8" />
             <div>
-              <h1 className="text-xl font-bold" data-testid="app-title">KisanMitra</h1>
+              <h1 className="text-xl font-bold" data-testid="app-title">KrishiSetu</h1>
               <p className="text-sm opacity-90" data-testid="app-tagline">{t('tagline')}</p>
             </div>
           </div>

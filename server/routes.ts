@@ -208,9 +208,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Create some demo advisories if none exist
       if (advisories.length === 0) {
+        // First ensure the user exists
+        let user = await storage.getUserByPhone(`demo-${userId}`);
+        if (!user) {
+          user = await storage.createUser({
+            phoneNumber: `demo-${userId}`,
+            name: 'Demo User',
+            language: 'en',
+            location: 'Delhi',
+          });
+        }
+
         const demoAdvisories = [
           {
-            userId,
+            userId: user.id,
             type: 'weather',
             title: 'Weather Alert',
             content: 'Light rainfall expected in the next 2 days. Good time for sowing if soil moisture is adequate.',
@@ -218,7 +229,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             confidence: 85,
           },
           {
-            userId,
+            userId: user.id,
             type: 'fertilizer',
             title: 'Fertilizer Recommendation',
             content: 'Based on soil analysis, apply NPK fertilizer at 120:60:40 kg/ha for optimal crop growth.',
@@ -226,7 +237,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             confidence: 90,
           },
           {
-            userId,
+            userId: user.id,
             type: 'irrigation',
             title: 'Irrigation Schedule',
             content: 'Reduce watering frequency by 20% this week due to increased humidity levels.',
@@ -239,7 +250,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           await storage.createAdvisory(advisory);
         }
         
-        advisories = await storage.getAdvisoriesByUser(userId, limit);
+        advisories = await storage.getAdvisoriesByUser(user.id, limit);
       }
       
       res.json(advisories);
@@ -314,8 +325,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Create demo soil health data if none exists
       if (!soilData) {
+        // First ensure the user exists
+        let user = await storage.getUserByPhone(`demo-${userId}`);
+        if (!user) {
+          user = await storage.createUser({
+            phoneNumber: `demo-${userId}`,
+            name: 'Demo User',
+            language: 'en',
+            location: 'Delhi',
+          });
+        }
+
         const demoSoilData = {
-          userId,
+          userId: user.id,
           phLevel: '6.8',
           organicCarbon: '1.2%',
           nitrogen: 'Medium',

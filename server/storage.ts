@@ -110,15 +110,19 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertSoilHealthData(data: InsertSoilHealthData): Promise<SoilHealthData> {
-    const [result] = await db
-      .insert(soilHealthData)
-      .values(data)
-      .onConflictDoUpdate({
-        target: soilHealthData.userId,
-        set: { ...data, lastUpdated: new Date() },
-      })
-      .returning();
-    return result;
+    // Try to insert first, if fails update existing
+    try {
+      const [result] = await db.insert(soilHealthData).values(data).returning();
+      return result;
+    } catch (error: any) {
+      // If insert failed, update existing record
+      const [result] = await db
+        .update(soilHealthData)
+        .set({ ...data, lastUpdated: new Date() })
+        .where(eq(soilHealthData.userId, data.userId))
+        .returning();
+      return result;
+    }
   }
 
   async createCropScan(scanData: InsertCropScan): Promise<CropScan> {
